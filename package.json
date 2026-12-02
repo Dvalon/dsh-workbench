@@ -52,5 +52,13 @@
   ],
   "engines": {
     "dsh": ">=0.2.2-rc.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dvalon/dsh-workbench.git"
+  },
+  "homepage": "https://github.com/Dvalon/dsh-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/Dvalon/dsh-workbench/issues"
   }
 }

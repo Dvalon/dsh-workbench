@@ -1,5 +1,8 @@
 # Workbench
 
+[![test](https://github.com/Dvalon/dsh-workbench/actions/workflows/test.yml/badge.svg)](https://github.com/Dvalon/dsh-workbench/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A collapsible page library for the **DeepSeek Harness (DSH) Web** sidebar. It collects the
 HTML pages, Markdown documents and local services you build in any workspace, opens each one
 as a right-sidebar tab next to the conversation, and lets the agent manage it for you.
