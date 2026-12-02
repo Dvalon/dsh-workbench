@@ -1,0 +1,6 @@
+- insert:
+    - id: workbench
+      name: dsh-workbench
+      config:
+        # 只有这些本机端口可以通过 /custom-pages/local/<port>/ 暴露给页面
+        proxyPorts: [8765]

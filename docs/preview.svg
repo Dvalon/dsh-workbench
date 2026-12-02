@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0E1116"/>
+  <circle cx="980" cy="120" r="220" fill="#1B2A3A" opacity="0.55"/>
+  <circle cx="180" cy="560" r="180" fill="#16222E" opacity="0.7"/>
+  <g transform="translate(96 96)">
+    <rect x="0" y="0" width="96" height="96" rx="24" fill="#EAF2FA" stroke="#4B7DAD" stroke-width="3"/>
+    <path d="M28 34h34M28 48h34M28 62h20" stroke="#7BA3C9" stroke-width="5" stroke-linecap="round"/>
+    <path d="M68 30 56 42l12 12" stroke="#2D5F8F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="96" y="280" fill="#F2F6FB" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="76" font-weight="650">Workbench</text>
+  <text x="96" y="348" fill="#9FB0C4" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30">A collapsible page library for the DSH Web sidebar</text>
+  <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" fill="#C7D4E3">
+    <text x="96" y="430">•  HTML · Markdown · local services</text>
+    <text x="96" y="476">•  folders, emoji icons, drag to order</text>
+    <text x="96" y="522">•  agent can add, rename, move and sort</text>
+  </g>
+</svg>

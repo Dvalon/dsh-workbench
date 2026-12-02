@@ -1,0 +1,56 @@
+{
+  "name": "dsh-workbench",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Workbench: a collapsible page library in the DSH Web sidebar. Collects HTML/Markdown pages and same-origin local services, opens them as right-sidebar tabs, and lets the agent manage pages and folders.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "store.js",
+    "emoji.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/store.test.mjs tests/routes.test.mjs tests/client.test.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "workbench",
+    "dashboard",
+    "pages",
+    "sidebar"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  }
+}

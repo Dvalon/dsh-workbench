@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workbench",
+    "description": "A collapsible page library in the DSH sidebar: collects HTML/Markdown pages and same-origin local services, opens them as right-sidebar tabs, and lets the agent add, rename, move and order pages and folders.",
+    "detail": "docs/DETAIL.md"
+  }
+}

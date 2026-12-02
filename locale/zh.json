@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workbench",
+    "description": "DSH 侧边栏里的可折叠页面库：收纳 HTML/Markdown 页面与同源本地服务，以右侧标签页打开，并允许 agent 增删、改名、移动和排序页面与文件夹。",
+    "detail": "docs/DETAIL.md"
+  }
+}
