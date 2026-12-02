@@ -11,6 +11,8 @@ as a right-sidebar tab next to the conversation, and lets the agent manage it fo
 
 ## What it does
 
+- **First run is not empty.** A fresh profile starts with an `Example` folder containing a
+  bundled **User Guide** page, so the plugin explains itself.
 - **One shelf in the left taskbar.** Clicking it docks as a right-sidebar tab instead of
   replacing the conversation, so you keep chatting while a page is open.
 - **Pages stay live.** HTML/Markdown files are read from disk on every load, so editing a

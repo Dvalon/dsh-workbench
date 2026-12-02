@@ -15,12 +15,13 @@
  * is never part of a Session log, because it describes the operator's shelf,
  * not one conversation.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { request as httpRequest } from 'node:http'
 import { mkdir, readFile, realpath, rename, stat, writeFile } from 'node:fs/promises'
 import { basename, dirname, extname, isAbsolute, join, resolve, sep } from 'node:path'
 import { homedir } from 'node:os'
-import { DEFAULT_FOLDER, addFolder, emptyStore, ensureFolder, kindOfTarget, moveBeforeInGroup, movePageToFolder, normaliseStore, removeFolder, reorderFolder, reorderWithinGroup } from './store.js'
+import { fileURLToPath } from 'node:url'
+import { DEFAULT_FOLDER, STORE_VERSION, addFolder, emptyStore, ensureFolder, kindOfTarget, moveBeforeInGroup, movePageToFolder, normaliseStore, removeFolder, reorderFolder, reorderWithinGroup } from './store.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 
 /** Mounted path prefix; the Client half fetches the same literal paths. */
@@ -125,6 +126,43 @@ const TOOL_DESCRIPTION = [
   'The catalog lives on the Host, so this tool works from any workspace; a relative `target` resolves',
   'against the calling session working directory.',
 ].join(' ')
+
+/** Folder the first-run example lives in. */
+const SEED_FOLDER = 'Example'
+
+/**
+ * Build the first-run catalog: one example folder and a bundled user guide.
+ * @returns a fresh catalog document.
+ */
+function buildSeedStore() {
+  return {
+    version: STORE_VERSION,
+    icon: '',
+    folders: [{ name: SEED_FOLDER, icon: '🧭' }],
+    pages: [{
+      id: randomUUID(),
+      title: 'User Guide',
+      group: SEED_FOLDER,
+      kind: 'html',
+      target: fileURLToPath(new URL('./docs/user-guide.html', import.meta.url)),
+      note: '',
+      icon: '📖',
+      addedAt: new Date().toISOString(),
+    }],
+  }
+}
+
+/**
+ * Write the first-run catalog when the profile has none yet.
+ * @param storeFile - absolute catalog path.
+ * @returns whether a document was written.
+ */
+function seedIfMissing(storeFile) {
+  if (existsSync(storeFile)) return false
+  mkdirSync(dirname(storeFile), { recursive: true })
+  writeFileSync(storeFile, `${JSON.stringify(buildSeedStore(), null, 2)}\n`, 'utf8')
+  return true
+}
 
 /**
  * Resolve the catalog file for this profile.
@@ -438,6 +476,7 @@ function isInside(root, candidate) {
  */
 export function apply(ctx, config = {}) {
   const storeFile = storePathOf(ctx)
+  if (config?.seed !== false) seedIfMissing(storeFile)
   const proxyPorts = Array.isArray(config?.proxyPorts) && config.proxyPorts.length > 0
     ? config.proxyPorts.filter(port => Number.isInteger(port) && port > 0 && port < 65536)
     : [8765]

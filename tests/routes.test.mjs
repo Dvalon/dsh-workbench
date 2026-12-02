@@ -7,7 +7,7 @@ import { Readable } from 'node:stream'
 import { apply } from '../index.js'
 
 /** Boot the Host half against a temporary profile directory and capture its route. */
-async function mount() {
+async function mount(config = { proxyPorts: [8765], seed: false }) {
   const dir = await mkdtemp(join(tmpdir(), 'workbench-'))
   await mkdir(join(dir, 'data'), { recursive: true })
   const routes = []
@@ -17,7 +17,7 @@ async function mount() {
     webServer: { register: route => { routes.push(route); return () => {} } },
     tools: { register: () => ({}) },
   }
-  apply(ctx, { proxyPorts: [8765] })
+  apply(ctx, config)
   assert.equal(routes.length, 1)
 
   const call = async (method, path, body, headers = {}) => {
@@ -227,7 +227,7 @@ test('undo records survive a Host restart', async () => {
       webServer: { register: route => { routes.push(route); return () => {} } },
       tools: { register: () => ({}) },
     }
-    apply(ctx, { proxyPorts: [8765] })
+    apply(ctx, { proxyPorts: [8765], seed: false })
     return routes[0].handler
   }
   const callOn = async (handler, method, path, body, headers = {}) => {
@@ -256,4 +256,32 @@ test('undo records survive a Host restart', async () => {
   const restored = await callOn(second, 'POST', '/custom-pages/undo', { token: removed.json.undo }, { 'x-page-shelf-token': secondCatalog.json.token })
   assert.equal(restored.status, 200)
   assert.equal(restored.json.pages.length, 1)
+})
+
+
+test('a fresh profile starts with the Example folder and a User Guide page', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'workbench-'))
+  await mkdir(join(dir, 'data'), { recursive: true })
+  const routes = []
+  const ctx = {
+    get: name => (name === 'profileContext' ? { dir } : undefined),
+    effect: callback => { const dispose = callback(); return () => { if (typeof dispose === 'function') dispose() } },
+    webServer: { register: route => { routes.push(route); return () => {} } },
+    tools: { register: () => ({}) },
+  }
+  apply(ctx, { proxyPorts: [8765] })
+
+  const req = Readable.from([])
+  req.method = 'GET'
+  req.url = '/custom-pages/catalog'
+  req.headers = {}
+  const res = { status: 0, body: '', writeHead(status) { this.status = status }, end(chunk) { if (chunk !== undefined) this.body += chunk } }
+  await routes[0].handler(req, res)
+
+  const catalog = JSON.parse(res.body)
+  assert.deepEqual(catalog.folders.map(folder => folder.name), ['Example'])
+  assert.equal(catalog.pages.length, 1)
+  assert.equal(catalog.pages[0].title, 'User Guide')
+  assert.equal(catalog.pages[0].group, 'Example')
+  assert.ok(catalog.pages[0].target.endsWith('docs/user-guide.html'))
 })

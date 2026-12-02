@@ -23,6 +23,11 @@
 - 标签关闭后再点一次「工作台」图标即可重新打开；
 - 当前没有会话时，退化为整页显示（此时点页面会在库内内嵌打开）。
 
+## 首次运行的默认内容
+
+新的 profile 里会自动生成一个 `Example` 文件夹和一页 **User Guide**（就是本仓库的 `docs/user-guide.html`）。
+想重置成这个状态，删掉 `data/custom-pages.json` 后重启即可。
+
 ## 怎么加入页面
 
 在任意工作区对 agent 说一句「把这个页面加入工作台」，agent 会调用 `custom_pages` 工具：

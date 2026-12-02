@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workbench · 使用说明</title>
+<style>
+  :root { color-scheme: light dark; --line: color-mix(in srgb, CanvasText 13%, transparent); --soft: color-mix(in srgb, CanvasText 5%, transparent); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 26px 26px 48px; font: 14px/1.75 system-ui, -apple-system, "Segoe UI", "PingFang SC", sans-serif; background: Canvas; color: CanvasText; max-width: 720px; }
+  h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: .2px; }
+  .sub { margin: 0 0 22px; color: color-mix(in srgb, CanvasText 55%, transparent); font-size: 13px; }
+  h2 { margin: 26px 0 8px; font-size: 15px; }
+  p { margin: 8px 0; }
+  ol, ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { padding: 1px 5px; border-radius: 5px; background: var(--soft); border: 1px solid var(--line); font-size: 12.5px; }
+  kbd { padding: 1px 5px; border-radius: 5px; border: 1px solid var(--line); background: var(--soft); font-size: 12px; }
+  .note { margin: 14px 0; padding: 10px 12px; border-left: 3px solid color-mix(in srgb, CanvasText 25%, transparent); background: var(--soft); border-radius: 0 8px 8px 0; font-size: 13px; }
+  .muted { color: color-mix(in srgb, CanvasText 52%, transparent); font-size: 12.5px; }
+  hr { margin: 26px 0; border: 0; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+  <h1>Workbench 使用说明</h1>
+  <p class="sub">左侧任务栏里的页面库：把 HTML / Markdown 页面和本地服务收进来，在右侧边栏当标签页用。</p>
+
+  <h2>1. 添加页面</h2>
+  <ol>
+    <li>点标题栏的 <strong>＋ 页面</strong>。</li>
+    <li>第一栏填<strong>绝对路径</strong>（<code>/root/x/demo.html</code>）或 <code>https://…</code> 地址。</li>
+    <li>第二栏填标题（留空就用文件名）。</li>
+    <li>第三栏填文件夹：留空进「未分组」，填一个<strong>新名字会自动建文件夹</strong>。</li>
+    <li>点「添加」，页面出现在列表里，点一下就在右侧边栏打开。</li>
+  </ol>
+
+  <h2>2. 管理页面</h2>
+  <p>每行右侧的 <strong>⋯</strong> 菜单里是：上移 / 下移 / 重命名 / 图标 / 在浏览器打开 / 移动到其他文件夹 / 移除。</p>
+  <ul>
+    <li><strong>改图标</strong>：也可以直接点行首那个图标，打开可搜索的 emoji 面板。</li>
+    <li><strong>排序</strong>：按住行首的 <strong>⠿</strong> 拖动，整行会跟着指针走；拖到别的行上是同组内排序。</li>
+    <li><strong>换文件夹</strong>：拖到目标文件夹的<strong>标题</strong>上松手；拖到别的组的某一行上也会移过去并插在它前面。</li>
+    <li><strong>撤销</strong>：删除后顶部会出现「已移除 … 撤销」，8 秒内有效。</li>
+  </ul>
+
+  <h2>3. 管理文件夹</h2>
+  <p>文件夹标题右侧的 <strong>⋯</strong>：上移 / 下移 / 图标 / 删除。</p>
+  <div class="note">删除文件夹不会删页面——里面的页面会退回「未分组」。默认文件夹本身不能删。</div>
+
+  <h2>4. 本地服务</h2>
+  <p>想让某个跑在本机的服务（比如 <code>localhost:8765</code>）也出现在这里，用同源地址添加：</p>
+  <p><code>/custom-pages/local/8765/</code></p>
+  <p>这样它跟着 DSH 的地址走，换 IP、换网络都不受影响。但只有 <code>proxyPorts</code> 里列出的端口允许转发。</p>
+  <p class="muted">被代理的页面内部要用相对链接（<code>fetch('submit')</code>、<code>href="?p=2"</code>），不能用 <code>/submit</code> 这种根路径。</p>
+
+  <h2>5. 让 agent 干活</h2>
+  <p>直接说人话就行，比如：</p>
+  <ul>
+    <li>「把这个页面加入 Workbench：/root/report/index.html，放到 Example 文件夹」</li>
+    <li>「建一个叫 Interview 的文件夹，把 Job Tracker 挪进去，排到最前面」</li>
+    <li>「把 Workbench 里所有页面图标清空」</li>
+  </ul>
+  <p class="muted">对应工具 <code>custom_pages</code>，支持 add / list / remove / update / folder-create / folder-remove / folder-move / page-move。</p>
+
+  <h2>6. 刷新与备份</h2>
+  <ul>
+    <li><strong>刷新目录</strong>：立即重新读一次清单（平时每 15 秒、窗口获得焦点时也会自动刷）。</li>
+    <li><strong>页面标签</strong>：标签栏右侧有重新加载，改完磁盘上的文件点一下即可，不用重新添加。</li>
+    <li><strong>备份</strong>：标题栏最右的 <strong>⋯</strong> 列出最近三份自动备份，点一条即回滚。</li>
+  </ul>
+
+  <hr>
+  <p class="muted">数据在 profile 的 <code>data/custom-pages.json</code>；每次写入前会轮转 <code>.bak1..3</code>，删除记录存在 <code>.undo.json</code>，重启后仍可撤销。</p>
+</body>
+</html>
